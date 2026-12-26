@@ -9,9 +9,20 @@ test('hiển thị lời chào', () => {
   expect(screen.getByRole('heading').textContent).toBe('Xin chào Jenkins')
 })
 
-test('bấm nút thì tăng số đếm', () => {
+test('hiển thị đủ 4 bước của pipeline', () => {
   render(<App />)
-  const button = screen.getByRole('button')
-  fireEvent.click(button)
-  expect(button.textContent).toBe('Đã bấm 1 lần')
+  expect(screen.getAllByRole('listitem')).toHaveLength(4)
+})
+
+test('bấm Tăng thì số đếm tăng', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Tăng' }))
+  expect(screen.getByRole('status').textContent).toBe('1')
+})
+
+test('bấm Đặt lại thì số đếm về 0', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Tăng' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Đặt lại' }))
+  expect(screen.getByRole('status').textContent).toBe('0')
 })
