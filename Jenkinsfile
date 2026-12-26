@@ -9,7 +9,9 @@ pipeline {
 
     triggers {
         // Lab ở localhost không nhận được webhook nên hỏi Git khoảng 2 phút một lần
-        pollSCM('H/2 * * * *')
+        // pollSCM('H/2 * * * *')
+
+        githubPush()
     }
 
     stages {
